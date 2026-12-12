@@ -1,12 +1,7 @@
 {
   "block_size": 2000,
   "devices": {
-    "SCR-iPhone": {
-      "uid_start": 1,
-      "observer": "SCR",
-      "registered": "2026-12-11T12:13:01+01:00"
-    },
-    "SCR-desktop": {
+      "SCR-desktop": {
       "uid_start": 1,
       "observer": "SCR",
       "registered": "2026-12-11T12:13:33+01:00"
