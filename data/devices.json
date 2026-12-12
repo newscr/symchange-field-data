@@ -10,6 +10,11 @@
       "uid_start": 1,
       "observer": "SCR",
       "registered": "2026-12-11T12:13:33+01:00"
+    },
+    "SCR_iPhone": {
+      "uid_start": 2,
+      "observer": "SCR",
+      "registered": "2026-12-12T09:26:18+01:00"
     }
   }
 }
