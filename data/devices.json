@@ -25,6 +25,11 @@
       "uid_start": 600,
       "observer": "SCR",
       "registered": "2026-12-12T18:05:33+01:00"
+    },
+    "firefox": {
+      "uid_start": 9000,
+      "observer": "SCR",
+      "registered": "2026-12-12T18:08:10+01:00"
     }
   }
 }
