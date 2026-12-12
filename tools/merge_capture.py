@@ -12,6 +12,9 @@ If the same record (same record_id) is in several files, the version changed las
 Tables written by an older version of the page have fewer columns; their rows are kept and the
 missing cells stay empty.
 
+Format: the output has a semicolon between the cells and a point as decimal sign, like the device
+tables since version 1.2.0 of the page. Device tables with commas (versions up to 1.1.0) are read as well.
+
 Usage (in the folder of the data repository):
     python3 tools/merge_capture.py
     python3 tools/merge_capture.py --data data --out merged
@@ -22,6 +25,7 @@ Needs Python 3 only, no further packages.
 import argparse
 import csv
 import glob
+import io
 import os
 import sys
 from datetime import datetime, timezone
@@ -29,10 +33,23 @@ from datetime import datetime, timezone
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
+SEP = ";"
+
+
+def separator(first_line):
+    """The separator of a device table, read off its header line: semicolon, or comma in older tables."""
+    for sep in (";", ","):
+        cells = [c.strip().strip('"') for c in first_line.split(sep)]
+        if "uid" in cells and len(cells) > 1:
+            return sep
+    return ";" if first_line.count(";") > first_line.count(",") else ","
+
+
 def read_table(path):
     """Reads a device table; returns (columns, rows as dicts), or None if the file is not a capture table."""
     with open(path, encoding="utf-8-sig", newline="") as f:
-        rows = list(csv.reader(f))
+        text = f.read()
+    rows = list(csv.reader(io.StringIO(text, newline=""), delimiter=separator(text.split("\n", 1)[0])))
     if not rows:
         return None
     head = [h.strip() for h in rows[0]]
@@ -60,7 +77,7 @@ def when(text):
 def write_csv(path, columns, rows):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="") as f:
-        w = csv.writer(f, lineterminator="\n")
+        w = csv.writer(f, delimiter=SEP, lineterminator="\n")
         w.writerow(columns)
         for r in rows:
             w.writerow([r.get(c, "") for c in columns])

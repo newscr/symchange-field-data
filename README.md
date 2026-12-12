@@ -20,7 +20,7 @@ Records of bird capture and blood sampling, written by the page "SymChange bird 
 - A record deleted on the device disappears from the file at the next upload. The history of the repository keeps every earlier state.
 - A row corrected directly in this repository stays as corrected, as long as the same record is not changed on the device afterwards. Corrections are safest on the device, or after the season.
 - Rows the device does not know are never removed by it.
-- Do not open and save the CSV files with Excel in this repository: Excel may change separators and number formats, and the device then refuses to write into the file.
+- Do not open and save the CSV files of this repository with Excel. With German settings Excel reads values such as 12.5 as dates and saves decimal commas. To look at a table in Excel, import a copy through Data, From Text/CSV.
 
 ## UID numbers
 
@@ -37,10 +37,21 @@ writes `merged/capture_all.csv` and `merged/duplicate_uids.csv`. If the same rec
 device files, the version changed last is kept. Tables written by an older version of the page
 have fewer columns; their rows are kept and the missing cells stay empty.
 
+## Format of the tables
+
+Text is UTF-8. The cells are separated by semicolons, and decimals use a point. A cell that holds
+a semicolon, a quotation mark or a line break stands in quotation marks (in the device tables also
+a cell that holds a comma).
+
+Versions of the page up to 1.1.0 wrote commas between the cells. The page and the merge script read
+both kinds. A device table with commas is written anew with semicolons at the next upload of its
+device; the merged table always has semicolons.
+
+In R: `read.csv("merged/capture_all.csv", sep = ";")` (not `read.csv2`, which expects decimal commas).
+
 ## Columns
 
-The columns follow the paper sheet, row by row, then nine technical columns. Text is UTF-8,
-the separator is a comma, decimals use a point.
+The columns follow the paper sheet, row by row, then nine technical columns.
 
 | Column | Content |
 |---|---|
